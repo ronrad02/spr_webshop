@@ -5,12 +5,13 @@ import eu.bytebeats.backend.model.ProductResponse;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class ProductRepository {
 
-    public List<ProductResponse> findAllProducts(String tag) {
+    private final List<ProductResponse> products = new ArrayList<>();
 
-        List<ProductResponse> products = new ArrayList<>();
+    public ProductRepository() {
         products.add(
                 new ProductResponse(
                         "1",
@@ -38,26 +39,24 @@ public class ProductRepository {
                         Arrays.asList("NVIDIA", "graphics")
                 )
         );
-
-        if (tag == null) {
-            return products;
-        }
-        List<ProductResponse> filtered = new ArrayList<>();
-        for (ProductResponse p : products) {
-            if (lowercase(p.tags()).contains(tag.toLowerCase())) {
-                filtered.add(p);
-            }
-        }
-        return filtered;
-
     }
 
-    private List<String> lowercase(List<String> tags) {
-        List<String> lowercaseTags = new ArrayList<>();
-        for (String tag : tags) {
-            lowercaseTags.add(tag.toLowerCase());
-        }
-        return lowercaseTags;
+    public List<ProductResponse> findAllProducts(String tag) {
+
+        if (tag == null) return products;
+
+        String lowerCaseTag = tag.toLowerCase();
+
+        return products
+                .stream()
+                .filter(
+                        p -> p.tags()
+                        .stream()
+                        .map(String::toLowerCase).toList()
+                        .contains(lowerCaseTag)
+                )
+                .collect(Collectors.toList());
+
     }
 
 }

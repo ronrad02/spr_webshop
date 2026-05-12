@@ -7,4 +7,6 @@ public record ProductResponse(
         String name,
         String description,
         int priceInCent,
-        List<String> tags) { }
+        List<String> tags) {
+
+}
