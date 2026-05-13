@@ -1,10 +1,9 @@
 package eu.bytebeats.backend.repositories;
 
+import eu.bytebeats.backend.model.ProductCreateRequest;
 import eu.bytebeats.backend.model.ProductResponse;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import java.util.*;
 import java.util.stream.Collectors;
 
 public class ProductRepository {
@@ -41,8 +40,7 @@ public class ProductRepository {
         );
     }
 
-    public List<ProductResponse> findAllProducts(String tag) {
-
+    public List<ProductResponse> findAll(String tag) {
         if (tag == null) return products;
 
         String lowerCaseTag = tag.toLowerCase();
@@ -56,7 +54,26 @@ public class ProductRepository {
                         .contains(lowerCaseTag)
                 )
                 .collect(Collectors.toList());
+    }
 
+    public Optional<ProductResponse> findById(String id) {
+        return products.stream().filter(p -> p.id().equals(id)).findFirst();
+    }
+
+    public boolean removeById(String id) {
+        return products.removeIf(p -> p.id().equals(id));
+    }
+
+    public ProductResponse add(ProductCreateRequest productRequest) {
+        ProductResponse productResponse = new ProductResponse(
+                UUID.randomUUID().toString(),
+                productRequest.name(),
+                productRequest.description(),
+                productRequest.priceInCent(),
+                productRequest.tags()
+        );
+        products.add(productResponse);
+        return productResponse;
     }
 
 }
