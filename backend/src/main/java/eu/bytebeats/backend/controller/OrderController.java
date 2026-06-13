@@ -2,10 +2,8 @@ package eu.bytebeats.backend.controller;
 
 import eu.bytebeats.backend.model.order.OrderCreateRequest;
 import eu.bytebeats.backend.model.order.OrderPositionCreateRequest;
-import eu.bytebeats.backend.model.order.OrderPositionResponse;
 import eu.bytebeats.backend.model.order.OrderResponse;
 import eu.bytebeats.backend.service.OrderService;
-import jakarta.websocket.server.PathParam;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -28,7 +26,7 @@ public class OrderController {
     @PostMapping("/orders/{id}/positions")
     public void createOrderPosition(
             @RequestBody OrderPositionCreateRequest orderPositionCreateRequest, @PathVariable(name = "id") String orderId) throws Exception {
-        OrderPositionResponse orderPosition = orderService.createNewPositionForOrder(orderId, orderPositionCreateRequest);
+        orderService.createNewPositionForOrder(orderId, orderPositionCreateRequest);
 
 
 

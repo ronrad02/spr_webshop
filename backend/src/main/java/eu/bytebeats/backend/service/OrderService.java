@@ -1,5 +1,7 @@
 package eu.bytebeats.backend.service;
 
+import eu.bytebeats.backend.exceptions.IdNotFoundException;
+import eu.bytebeats.backend.exceptions.WebshopException;
 import eu.bytebeats.backend.model.ProductResponse;
 import eu.bytebeats.backend.model.customer.CustomerResponse;
 import eu.bytebeats.backend.model.order.OrderCreateRequest;
@@ -10,11 +12,10 @@ import eu.bytebeats.backend.repositories.CustomerRepository;
 import eu.bytebeats.backend.repositories.OrderPositionRepository;
 import eu.bytebeats.backend.repositories.OrderRepository;
 import eu.bytebeats.backend.repositories.ProductRepository;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.Optional;
-import java.util.UUID;
 
 
 @Service
@@ -39,20 +40,21 @@ public class OrderService {
     public OrderResponse createOrder(OrderCreateRequest orderCreateRequest) throws Exception {
         Optional<CustomerResponse> customerById = customerRepository.findById(orderCreateRequest.customerId());
         if (customerById.isEmpty()) {
-            throw new Exception("Customer not found");
+            throw new IdNotFoundException("Customer ID " + orderCreateRequest.customerId() + " not found", HttpStatus.NOT_FOUND);
         }
         return orderRepository.save(orderCreateRequest);
     }
 
-    public OrderPositionResponse createNewPositionForOrder(String orderId, OrderPositionCreateRequest orderPositionCreateRequest) throws Exception {
+    public void createNewPositionForOrder(String orderId, OrderPositionCreateRequest orderPositionCreateRequest) throws Exception {
         Optional<OrderResponse> orderResponse = orderRepository.findById(orderId);
         if (orderResponse.isEmpty()) {
-            throw new Exception("Order ID not found");
+            throw new IdNotFoundException("Order ID " + orderId + " not found", HttpStatus.NOT_FOUND);
         }
 
         Optional<ProductResponse> productById = productRepository.findById(orderPositionCreateRequest.productId());
         if (productById.isEmpty()) {
-            throw new Exception("Product not found");
+            throw new WebshopException("Product " + orderPositionCreateRequest.productId() + " not found", HttpStatus.NOT_FOUND);
+
         }
         OrderPositionResponse orderPositionResponse = new OrderPositionResponse(
                 orderId,
@@ -61,7 +63,6 @@ public class OrderService {
         );
         orderPositionRepository.save(orderPositionResponse);
 
-        return orderPositionResponse;
     }
 
 }
