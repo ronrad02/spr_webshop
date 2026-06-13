@@ -1,14 +1,13 @@
 package eu.bytebeats.backend.controller;
 
-import eu.bytebeats.backend.model.CustomerCreateRequest;
-import eu.bytebeats.backend.model.CustomerResponse;
+import eu.bytebeats.backend.model.customer.CustomerCreateRequest;
+import eu.bytebeats.backend.model.customer.CustomerResponse;
 import eu.bytebeats.backend.repositories.CustomerRepository;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.UUID;
 
 @RestController
 public class CustomerController {

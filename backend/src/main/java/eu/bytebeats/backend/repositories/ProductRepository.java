@@ -2,10 +2,12 @@ package eu.bytebeats.backend.repositories;
 
 import eu.bytebeats.backend.model.ProductCreateRequest;
 import eu.bytebeats.backend.model.ProductResponse;
+import org.springframework.stereotype.Repository;
 
 import java.util.*;
 import java.util.stream.Collectors;
 
+@Repository
 public class ProductRepository {
 
     private final List<ProductResponse> products = new ArrayList<>();

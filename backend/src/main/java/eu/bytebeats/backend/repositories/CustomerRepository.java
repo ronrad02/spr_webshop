@@ -1,13 +1,15 @@
 package eu.bytebeats.backend.repositories;
 
-import eu.bytebeats.backend.model.CustomerCreateRequest;
-import eu.bytebeats.backend.model.CustomerResponse;
+import eu.bytebeats.backend.model.customer.CustomerCreateRequest;
+import eu.bytebeats.backend.model.customer.CustomerResponse;
+import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+@Repository
 public class CustomerRepository {
 
     private final List<CustomerResponse> customer = new ArrayList<>();
